@@ -1,8 +1,8 @@
 {
-  "name": "TABLö — табличка для встречи",
+  "name": "TABLö — airport pickup sign",
   "short_name": "TABLö",
-  "description": "Большая бегущая строка с именем для встречи в аэропорту. Работает без интернета.",
-  "lang": "ru",
+  "description": "A big scrolling name sign for airport pickups. Works offline.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,5 +1,5 @@
-// Офлайн-кэш. При любом изменении файлов поменяйте номер версии.
-const V = 'tablichka-v7';
+// Offline cache. Bump the version after any file change.
+const V = 'tablichka-v9';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Сначала кэш (мгновенно и без сети), в фоне тихо обновляем копию.
+// Cache first (instant, works offline), quietly refreshed in the background.
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const key = nav ? './index.html' : req;
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(key, { ignoreSearch: true });
-    // cache: 'no-cache' — не брать старую копию из HTTP-кэша браузера.
+    // cache: 'no-cache' skips a stale copy in the browser's HTTP cache.
     const net = fetch(req.url, { cache: 'no-cache' }).then(r => {
       if (r.ok && r.type === 'basic') c.put(key, r.clone());
       return r;

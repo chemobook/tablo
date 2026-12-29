@@ -1,11 +1,15 @@
-# Заметки по TABLö
+# Notes
 
-Состояние на 29.12.2026.
+State on 29 Dec 2026.
 
-- Первая версия собрана и проверена в Chromium: телефон (вертикально и горизонтально), планшет, три режима (бежит влево, бежит вверх, стоит), поворот на 90°, защита от касаний (выход только удержанием 2 секунды), открытие без сети по ссылке с ?t=.
-- Экран не гаснет: Screen Wake Lock API, для старых iPhone и приложения на экране «Домой» до iOS 18.4 запасной способ (крошечное беззвучное видео по кругу, встроено в index.html).
-- Ограничение: при блокировке кнопкой питания страница не показывается, так у любой веб-страницы. На iPhone от случайного выхода защищает «Гид-доступ».
-- Офлайн: sw.js кэширует все файлы при первом открытии. После любого изменения файлов поднять версию V в sw.js.
-- Название TABLö стоит в <title>, <h1>, apple-mobile-web-app-title и manifest.webmanifest. Адрес внизу таблички берётся из адреса страницы (константа SITE в index.html, если нужен свой).
-- Репозиторий пока закрытый. Сделать его открытым и включить GitHub Pages (адрес chemobook.github.io/tablo) — только после да от Юрия.
-- Идеи продвижения (только обсуждали): адрес внизу таблички, водители и трансферы, отправка ссылки, страница под поиск, посты на Хабре, Пикабу, Reddit, Product Hunt.
+- Tested in Chromium: phone (portrait and landscape), tablet, all three modes, rotation, tap protection (only a 2 s hold exits), offline reload from a `?t=` link.
+- Screen stays on: Screen Wake Lock, re-requested when released, on focus, on page show, on fullscreen change, on taps and every 10 s. On iPhone and iPad a 3 s silent video also plays. WebKit only keeps the display on for a video that has an audio track and no `loop` attribute, so the video carries a silent AAC track and is rewound by script.
+- A sign opened from a link (no tap yet) asks for one tap, because browsers only allow the screen lock after a user gesture.
+- Fullscreen is requested on start where the Fullscreen API exists (Android, desktop, iPad). Install button appears where `beforeinstallprompt` fires.
+- Letter size auto-fits: the whole line fits the visible area (visualViewport, under browser bars) if it stays at least 20% of the screen height, never above 70%. The size slider scales that by 50–150%.
+- Saved signs live in localStorage (`tablo-saved`), shown as a list on the start screen. "Add to Home Screen" saves the sign and opens its own address (`?t=…&home=1`, the `home` part is removed at once), which carries a per-sign data: manifest and home screen title, so each icon opens its own sign. iPhone and iPad: the user taps Share → Add to Home Screen. Android Chrome: menu → Add to Home screen; one-tap install may be offered only once per site.
+- iOS Lockdown Mode limits some web features; the sign still draws and scrolls without them.
+- Device help (install on iPhone, Guided Access, Android app pinning) sits behind the small "?" button and only shows what fits the current browser.
+- Service worker: cache first, refreshed in the background, fetches bypass the HTTP cache. A new version reaches a device on its second visit.
+- `robots.txt` only works at the domain root (`chemobook.github.io/robots.txt`), so it is not in this repo. Search engines can be pointed at `sitemap.xml` through Google Search Console.
+- Promotion ideas discussed, not done: address on the sign, drivers and transfers, share link, a search-friendly page, posts on Habr, Pikabu, Reddit, Product Hunt.

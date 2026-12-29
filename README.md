@@ -1,9 +1,46 @@
 # TABLö
 
-Табличка для встречи в аэропорту: большая бегущая строка на телефоне или планшете.
-Работает без интернета (PWA), ставится как приложение, без регистрации.
+A free airport pickup sign for phones and tablets. Type a name and the device shows it as big scrolling text on a black background.
 
-Файлы: index.html (всё приложение), manifest.webmanifest, sw.js (офлайн-кэш), иконки.
-После любого изменения файлов поменяйте версию V в sw.js, иначе у людей останется старая копия.
+Live: https://chemobook.github.io/tablo/
 
-Ссылка с готовой табличкой: ?t=ИМЯ&d=h|v|s&s=1..10&z=20..100&c=0..4&u=1&l=1 (l=1 по умолчанию: всегда горизонтально)
+## Features
+
+- Scrolls left, scrolls up, or stands still; speed, letter size, five high-contrast colors.
+- Always landscape by default, even when the phone is held upright.
+- Keeps the screen on (Screen Wake Lock, with a silent-video fallback for iPhone and iPad).
+- Ignores accidental taps while showing: hold a finger for 2 seconds to exit.
+- Installs as an app (PWA) and works offline after the first visit.
+- Saved signs list; each sign can get its own home screen icon.
+- Languages: English, German, Chinese (Simplified), Filipino, Russian. Picked from the browser language, English otherwise. `?lang=de` forces one.
+- No sign-up, no frameworks, no external fonts. One HTML file of about 15 KB gzipped.
+
+## Share a ready sign
+
+`?t=NAME&d=h|v|s&s=1..10&k=50..150&c=0..4&u=0|1&l=0|1`
+
+| Parameter | Meaning |
+|---|---|
+| `t` | Text |
+| `d` | `h` scroll left, `v` scroll up, `s` still |
+| `s` | Speed |
+| `k` | Letter size, percent of the auto-fit size (default 100) |
+| `c` | Color preset |
+| `u` | Capital letters |
+| `l` | Always landscape (default 1) |
+
+## Files
+
+- `index.html` — the whole app: markup, styles, script, translations.
+- `sw.js` — offline cache. Bump `V` after any change, or devices keep the old copy.
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` — app install.
+- `sitemap.xml` — for search engines.
+
+## Visitor counter
+
+The setup screen shows a visitor count from the free [Abacus](https://abacus.jasoncameron.dev) counting service (no account). Each device is counted once. The request runs after the page loads, never blocks the sign and fails silently offline. Abacus deletes counters that are unused for about six months.
+
+## Limits
+
+- No web page can stay visible after the power button is pressed.
+- On iPhone a page cannot install itself or hide Safari's bars; only Add to Home Screen does that.
