@@ -35,7 +35,7 @@ Live: https://chemobook.github.io/tablo/
 
 - `index.html` — the whole app: markup, styles, script, translations.
 - `sw.js` — offline cache. Bump `V` after any change, or devices keep the old copy.
-- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` — app install.
+- `manifest.webmanifest`, `favicon.svg` (icon master), `favicon.ico`, `icon-*.png`, `apple-touch-icon.png` — site and app icons.
 - `sitemap.xml` — for search engines.
 
 ## Visitor counter
