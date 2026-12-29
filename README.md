@@ -12,6 +12,7 @@ Live: https://chemobook.github.io/tablo/
 - Ignores accidental taps while showing: hold a finger for 2 seconds to exit.
 - Installs as an app (PWA) and works offline after the first visit.
 - One Save button: the sign goes to "My signs" and can get its own home screen icon.
+- Send link also shows a QR code of the sign, made on the device (works offline), so a tablet or another phone can open it with its camera.
 - Anonymous meeting: a big symbol and an optional code word on a bright background, steady or flashing slowly (one flash per second, off when the device asks for reduced motion). Link: `?m=a&e=0..11&w=WORD&b=0..5&f=0|1`.
 - Languages: English, German, Chinese (Simplified), Filipino, Russian. Picked from the browser language, English otherwise. `?lang=de` forces one.
 - No sign-up, no frameworks, no external fonts. One HTML file of about 15 KB gzipped.
