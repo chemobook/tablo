@@ -95,13 +95,14 @@ input[type=range]{width:100%;height:44px;accent-color:#ffd400}
 <main id="setup">
   <h1><b>TABLö</b> <span data-i="sub">airport pickup sign</span><button type="button" id="help" data-aria="help" aria-label="Help" aria-expanded="false" hidden>?</button></h1>
   <div class="box" id="helpBox" hidden></div>
-  <textarea id="t" maxlength="200" rows="2" placeholder="Name, e.g. IVAN PETROV" data-ph="ph" aria-label="Sign text" data-aria="aria" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+  <textarea id="t" dir="auto" maxlength="200" rows="2" placeholder="Name, e.g. IVAN PETROV" data-ph="ph" aria-label="Sign text" data-aria="aria" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
 
   <div class="row"><span class="lbl" data-i="how">How to show</span>
     <div class="seg" id="dir">
       <button type="button" data-v="h" data-i="h">← Scroll left</button>
       <button type="button" data-v="v" data-i="v">↑ Scroll up</button>
       <button type="button" data-v="s" data-i="s">■ Still</button>
+      <button type="button" data-v="r" id="rtlBtn" hidden>→ Scroll right</button>
     </div>
   </div>
 
@@ -277,10 +278,14 @@ function pickLang() {
   return 'en';
 }
 const lang = pickLang(), L = T[lang];
+// Right-to-left readers (Arabic, Hebrew, Persian, Urdu) get a "scroll right" button; nobody else sees it.
+const RTL = { ar: '→ يتحرك لليمين', he: '→ זז ימינה', fa: '→ حرکت به راست', ur: '→ دائیں طرف' };
+const rtlLang = String((navigator.languages || [navigator.language])[0] || '').toLowerCase().split(/[-_]/)[0];
 document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
 for (const el of document.querySelectorAll('[data-i]')) el.textContent = L[el.dataset.i];
 for (const el of document.querySelectorAll('[data-ph]')) el.placeholder = L[el.dataset.ph];
 for (const el of document.querySelectorAll('[data-aria]')) el.setAttribute('aria-label', L[el.dataset.aria]);
+if (RTL[rtlLang]) document.getElementById('rtlBtn').textContent = RTL[rtlLang];
 document.title = 'TABLö — ' + L.sub;
 document.querySelector('meta[name=description]').content = L.desc;
 
@@ -298,7 +303,7 @@ const hasSign = q.has('t') && q.get('t').trim() !== '';
 const homeStep = q.get('home') === '1';
 const fromLink = hasSign && !homeStep;
 for (const k of Object.keys(DEF)) if (q.has(k)) st[k] = k === 't' || k === 'd' ? q.get(k) : +q.get(k) || 0;
-if (!'hvs'.includes(st.d) || st.d.length !== 1) st.d = 'h';
+if (!'hvsr'.includes(st.d) || st.d.length !== 1) st.d = 'h';
 st.c = Math.min(COLORS.length - 1, Math.max(0, st.c | 0));
 st.k = Math.min(150, Math.max(50, +st.k || 100));
 st.s = Math.min(10, Math.max(1, +st.s || DEF.s));
@@ -317,6 +322,9 @@ function paint() {
   $('t').value = st.t;
   $('sp').value = st.s; $('sz').value = st.k;
   $('up').checked = !!st.u; $('rot').checked = !!st.l; $('adOn').checked = !!st.a;
+  const rtlOn = !!RTL[rtlLang] || st.d === 'r';
+  $('rtlBtn').hidden = !rtlOn;
+  $('dir').style.gridTemplateColumns = rtlOn ? 'repeat(2,minmax(0,1fr))' : '';
   for (const b of $('dir').children) b.setAttribute('aria-pressed', b.dataset.v === st.d);
   for (const b of colBox.children) b.setAttribute('aria-pressed', +b.dataset.n === st.c);
   $('speedRow').style.opacity = st.d === 's' ? .4 : 1;
@@ -546,19 +554,21 @@ function draw() {
   track.style.transform = '';
   track.className = '';
 
-  if (st.d === 'h') {
+  if (st.d === 'h' || st.d === 'r') {
     // Tall letters sized by the visible height; long names scroll instead of shrinking.
     const line = lines(text).join('   ');
     const fs = Math.max(24, Math.round(Math.min(H * 0.68, W * 0.6) * k));
     track.style.fontSize = fs + 'px';
     track.style.top = Math.round((H - fs * 1.05) / 2) + 'px';
     const one = esc(line) + '<span style="display:inline-block;width:1.4em"></span>';
-    track.innerHTML = `<span class="u">${one}</span>`;
+    track.innerHTML = `<span class="u" dir="auto">${one}</span>`;
     const uw = track.firstChild.offsetWidth || measure(text, fs);
     const n = Math.ceil(Wv / uw) + 1;
-    track.innerHTML = `<span class="u">${one}</span>`.repeat(n);
+    track.innerHTML = `<span class="u" dir="auto">${one}</span>`.repeat(n);
     const pps = st.s * fs * 0.35;
-    anim = track.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-uw}px,0,0)` }], { duration: uw / pps * 1000, iterations: Infinity });
+    // 'r' runs to the right, for right-to-left languages.
+    const kf = [{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-uw}px,0,0)` }];
+    anim = track.animate(st.d === 'r' ? kf.reverse() : kf, { duration: uw / pps * 1000, iterations: Infinity });
   } else if (st.d === 'v') {
     const ls = lines(text).flatMap(l => l.split(/\s+/));
     const maxw = Math.max(...ls.map(l => measure(l, 100)));
@@ -566,7 +576,7 @@ function draw() {
     track.className = 'v';
     track.style.fontSize = fs + 'px';
     track.style.top = '0px';
-    const one = `<div class="u" style="padding-bottom:${Math.round(fs * 0.8)}px">${ls.map(l => `<div>${esc(l)}</div>`).join('')}</div>`;
+    const one = `<div class="u" style="padding-bottom:${Math.round(fs * 0.8)}px">${ls.map(l => `<div dir="auto">${esc(l)}</div>`).join('')}</div>`;
     track.innerHTML = one;
     const uh = track.firstChild.offsetHeight || ls.length * fs * 1.05 + Math.round(fs * 0.8);
     const n = Math.ceil(H / uh) + 1;
@@ -588,7 +598,7 @@ function draw() {
     track.className = 's';
     track.style.top = '0px';
     track.style.fontSize = fs + 'px';
-    track.innerHTML = best.ls.map(l => `<div>${esc(l)}</div>`).join('');
+    track.innerHTML = best.ls.map(l => `<div dir="auto">${esc(l)}</div>`).join('');
   }
   const ad = st.a ? siteAddr() : '';
   $('ad').textContent = ad;

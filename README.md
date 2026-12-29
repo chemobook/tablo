@@ -17,12 +17,12 @@ Live: https://chemobook.github.io/tablo/
 
 ## Share a ready sign
 
-`?t=NAME&d=h|v|s&s=1..10&k=50..150&c=0..4&u=0|1&l=0|1&a=0|1`
+`?t=NAME&d=h|r|v|s&s=1..10&k=50..150&c=0..4&u=0|1&l=0|1&a=0|1`
 
 | Parameter | Meaning |
 |---|---|
 | `t` | Text |
-| `d` | `h` scroll left, `v` scroll up, `s` still |
+| `d` | `h` scroll left, `r` scroll right (button shown only to right-to-left languages), `v` scroll up, `s` still |
 | `s` | Speed |
 | `k` | Letter size, percent of the default size (default 100) |
 | `c` | Color preset |
