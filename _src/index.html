@@ -76,6 +76,7 @@ input[type=range]{width:100%;height:44px;accent-color:#ffd400}
 #go{width:100%;margin-top:20px;min-height:64px;font-size:24px;font-weight:900;background:#ffd400;color:#000;border-color:#ffd400}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
 .note{color:#999;font-size:14px;margin:14px 0 0}
+#gh{margin-top:22px}#gh a{color:#bbb}
 .box{margin:0 0 14px;padding:10px 14px;border:2px solid #444;border-radius:12px;font-size:14px;color:#ccc}.box p{margin:4px 0}
 #homeHint{color:#ffd400;font-size:16px}
 #saved{display:flex;flex-direction:column;gap:6px}.sv{display:flex;gap:6px}.sv .btn{flex:1;text-align:start;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv .x{flex:none;width:48px;text-align:center}
@@ -166,6 +167,7 @@ details.row .lbl{margin-top:14px}
   </details>
   <div class="row" id="savedRow" hidden><span class="lbl" data-i="saved">My signs</span><div id="saved"></div></div>
   <p class="note" data-i="lockNote">While showing, the screen ignores accidental taps. To exit, hold your finger on the screen for 2 seconds.</p>
+  <p class="note" id="gh"><a href="https://github.com/chemobook/tablo" target="_blank" rel="noopener" data-i="gh">TABLö on GitHub: ask a question, suggest a fix or give a star</a></p>
 </main>
 
 <div id="sign" role="img" aria-live="polite">
@@ -205,6 +207,7 @@ const T = {
     ios3: 'Start TABLö from the Home Screen icon.',
     pinIOS: 'So the sign can’t be closed: Settings → Accessibility → Guided Access, turn it on. On the sign, triple-click the side button and tap Start. Also: Settings → Display & Brightness → Auto-Lock → Never.',
     pinAndroid: 'So the sign can’t be closed: Settings → Security → App pinning (or Screen pinning), turn it on. Then open recent apps, tap the TABLö icon and choose Pin.',
+    gh: 'TABLö on GitHub: ask a question, suggest a fix or give a star',
     lockNote: 'While showing, the screen ignores accidental taps. To exit, hold your finger on the screen for 2 seconds.',
     offShort: 'Works without internet',
     off: 'Saved on this device: the sign opens even without internet.',
@@ -228,6 +231,7 @@ const T = {
     ios3: 'Starten Sie TABLö über das Symbol auf dem Home-Bildschirm.',
     pinIOS: 'Damit das Schild nicht geschlossen werden kann: Einstellungen → Bedienungshilfen → Geführter Zugriff aktivieren. Auf dem Schild die Seitentaste dreimal drücken und „Starten“ tippen. Außerdem: Einstellungen → Anzeige & Helligkeit → Automatische Sperre → Nie.',
     pinAndroid: 'Damit das Schild nicht geschlossen werden kann: Einstellungen → Sicherheit → App-Fixierung (oder Bildschirmfixierung) aktivieren. Dann die letzten Apps öffnen, auf das TABLö-Symbol tippen und „Fixieren“ wählen.',
+    gh: 'TABLö auf GitHub: Frage stellen, Verbesserung vorschlagen oder einen Stern geben',
     lockNote: 'Während der Anzeige reagiert der Bildschirm nicht auf versehentliches Tippen. Zum Beenden den Finger 2 Sekunden auf dem Bildschirm halten.',
     offShort: 'Funktioniert ohne Internet',
     off: 'Auf dem Gerät gespeichert: Das Schild öffnet sich auch ohne Internet.',
@@ -251,6 +255,7 @@ const T = {
     ios3: '通过主屏幕上的图标启动 TABLö。',
     pinIOS: '防止接机牌被关闭：设置 → 辅助功能 → 引导式访问，打开。在接机牌上连按三次侧边按钮，然后点按“开始”。另外：设置 → 显示与亮度 → 自动锁定 → 永不。',
     pinAndroid: '防止接机牌被关闭：设置 → 安全 → 应用固定（或“屏幕固定”），打开。然后打开最近使用的应用，点按 TABLö 图标并选择“固定”。',
+    gh: 'GitHub 上的 TABLö：提问、建议修改或点个星',
     lockNote: '显示时屏幕不会响应误触。要退出，请用手指按住屏幕 2 秒。',
     offShort: '无网络也能用',
     off: '已保存到本设备：没有网络也能打开接机牌。',
@@ -274,6 +279,7 @@ const T = {
     ios3: 'Simulan ang TABLö mula sa icon sa Home Screen.',
     pinIOS: 'Para hindi maisara ang karatula: Settings → Accessibility → Guided Access, i-on ito. Sa karatula, pindutin nang tatlong beses ang side button at i-tap ang Start. Gayundin: Settings → Display & Brightness → Auto-Lock → Never.',
     pinAndroid: 'Para hindi maisara ang karatula: Settings → Security → App pinning (o Screen pinning), i-on ito. Pagkatapos buksan ang recent apps, i-tap ang icon ng TABLö at piliin ang Pin.',
+    gh: 'TABLö sa GitHub: magtanong, magmungkahi ng ayos o magbigay ng star',
     lockNote: 'Habang ipinapakita, hindi pinapansin ng screen ang mga aksidenteng pindot. Para lumabas, idiin ang daliri sa screen nang 2 segundo.',
     offShort: 'Gumagana kahit walang internet',
     off: 'Naka-save sa device na ito: bubukas ang karatula kahit walang internet.',
@@ -297,6 +303,7 @@ const T = {
     ios3: 'Запускайте TABLö значком с экрана Домой.',
     pinIOS: 'Чтобы табличку нельзя было закрыть: Настройки → Универсальный доступ → Гид-доступ, включите. На табличке трижды нажмите боковую кнопку и нажмите «Начать». Ещё: Настройки → Экран и яркость → Автоблокировка → Никогда.',
     pinAndroid: 'Чтобы табличку нельзя было закрыть: Настройки → Безопасность → Закрепление приложения (или «Закрепление экрана»), включите. Затем откройте список недавних приложений, нажмите на значок TABLö и выберите «Закрепить».',
+    gh: 'TABLö на GitHub: задать вопрос, предложить исправление или поставить звёздочку',
     lockNote: 'Во время показа экран не реагирует на случайные касания. Чтобы выйти, подержите палец на экране 2 секунды.',
     offShort: 'Работает без интернета',
     off: 'Сохранено на устройстве: табличка откроется и без интернета.',
