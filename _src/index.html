@@ -11,11 +11,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TABLö">
-<link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/?lang=en">
-<link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/?lang=de">
-<link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/?lang=zh">
-<link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/?lang=fil">
-<link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/">
+<link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/">
+<link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/">
+<link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/">
+<link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/">
+<link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/">
 <link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TABLö">
@@ -24,6 +26,8 @@
 <meta property="og:url" content="https://chemobook.github.io/tablo/">
 <meta property="og:image" content="https://chemobook.github.io/tablo/icon-512.png">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="fil_PH">
@@ -32,15 +36,16 @@
 <meta name="twitter:title" content="TABLö — airport pickup sign">
 <meta name="twitter:description" content="Type a name and your phone or tablet shows it as a big scrolling sign. Free, offline, no sign-up.">
 <meta name="twitter:image" content="https://chemobook.github.io/tablo/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TABLö","url":"https://chemobook.github.io/tablo/","description":"Free airport pickup sign for your phone or tablet: type a name and show it as big scrolling text. Works offline, installs as an app, no sign-up.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["en","de","zh-Hans","fil","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TABLö","url":"https://chemobook.github.io/tablo/","description":"Free airport pickup sign for your phone or tablet: type a name and show it as big scrolling text. Works offline, installs as an app, no sign-up.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["en","es","pt","de","zh-Hans","fil","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>{
   const q = location.search, sign = /[?&](t=[^&]|m=a)/.test(q), add = (tag, a) => document.head.appendChild(Object.assign(document.createElement(tag), a));
   // No manifest on a page that holds a sign: iPhone then uses the page address for a home screen icon.
   if (!sign) add('link', { rel: 'manifest', href: 'manifest.webmanifest' });
   // Names on shared signs stay out of search results.
   if (sign) add('meta', { name: 'robots', content: 'noindex' });
-  const lg = (q.match(/[?&]lang=(en|de|zh|fil|ru)(?:&|$)/) || [])[1];
-  add('link', { rel: 'canonical', href: 'https://chemobook.github.io/tablo/' + (lg && !sign ? '?lang=' + lg : '') });
+  // Each language has its own page (es/, pt/, de/, zh/, fil/, ru/); English is the main page.
+  const lg = document.documentElement.dataset.page || (q.match(/[?&]lang=(en|es|pt|de|zh|fil|ru)(?:&|$)/) || [])[1];
+  add('link', { rel: 'canonical', href: 'https://chemobook.github.io/tablo/' + (lg && lg !== 'en' && !sign ? lg + '/' : '') });
 }</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -219,6 +224,54 @@ const T = {
     visitors: 'Visitors', colorN: 'Color',
     desc: 'Free airport pickup sign for your phone or tablet: type a name and show it as big scrolling text. Works offline, installs as an app, no sign-up.'
   },
+  es: {
+    anonT: 'Encuentro anónimo', anonHint: 'Muestra un símbolo en lugar de un nombre', sym: 'Símbolo', word: 'Palabra clave (opcional)', bg: 'Fondo', flash: 'Parpadeo lento', anonGo: 'Mostrar de forma anónima', lookFor: 'Busca este cartel en llegadas:',
+    saveBtn: 'Guardar', saved: 'Mis carteles', del: 'Eliminar', savedOk: 'Guardado', homeIOS: 'Toca Compartir y luego Añadir a pantalla de inicio. El icono abrirá este cartel.', homeAndroid: 'Abre el menú del navegador ⋮ y toca Añadir a pantalla de inicio. El icono abrirá este cartel.', homeDesktop: 'Usa el menú del navegador para instalar esta página o crear un acceso directo. Abrirá este cartel.',
+    help: 'Ayuda', sub: 'cartel para el aeropuerto', ph: 'Nombre, p. ej. IVAN PETROV', aria: 'Texto del cartel', how: 'Cómo mostrar',
+    h: '← Hacia la izquierda', v: '↑ Hacia arriba', s: '■ Fijo', speed: 'Velocidad', size: 'Tamaño de letra', color: 'Color',
+    up: 'Mayúsculas', rot: 'Siempre en horizontal, aunque el teléfono esté en vertical', ad: 'Dirección del sitio al pie del cartel',
+    qrHint: 'Apunta aquí la cámara de una tableta u otro teléfono para abrir este cartel.', go: 'Mostrar', share: 'Enviar enlace', inst: 'Instalar', copied: 'Enlace copiado: ',
+    ios1: 'Abre el sitio en Safari. Si está abierto dentro de otra app, toca el icono de la brújula.',
+    ios2: 'En Safari toca Compartir y luego Añadir a pantalla de inicio.',
+    ios3: 'Abre TABLö desde el icono de la pantalla de inicio.',
+    pinIOS: 'Para que el cartel no se pueda cerrar: Ajustes → Accesibilidad → Acceso guiado, actívalo. En el cartel, pulsa tres veces el botón lateral y toca Iniciar. Además: Ajustes → Pantalla y brillo → Bloqueo automático → Nunca.',
+    pinAndroid: 'Para que el cartel no se pueda cerrar: Ajustes → Seguridad → Fijar aplicaciones (o Fijar pantalla), actívalo. Luego abre las apps recientes, toca el icono de TABLö y elige Fijar.',
+    gh: 'TABLö en GitHub: haz una pregunta, sugiere una mejora o dale una estrella',
+    lockNote: 'Mientras se muestra, la pantalla ignora los toques accidentales. Para salir, mantén el dedo en la pantalla 2 segundos.',
+    offShort: 'Funciona sin internet',
+    off: 'Guardado en este dispositivo: el cartel se abre incluso sin internet.',
+    okAwake: 'La pantalla se mantendrá encendida. Para salir, mantén el dedo 2 segundos',
+    noAwake: 'La pantalla podría apagarse: desactiva el bloqueo automático en los ajustes. Para salir, mantén el dedo 2 segundos',
+    tapOnce: 'Toca la pantalla una vez para mantenerla encendida',
+    done: 'Listo: la pantalla se mantendrá encendida. Para salir, mantén el dedo 2 segundos',
+    holdExit: 'Para salir, mantén el dedo 2 segundos',
+    visitors: 'Visitantes', colorN: 'Color',
+    desc: 'Cartel de recogida gratuito para el aeropuerto en tu teléfono o tableta: escribe un nombre y muéstralo en letras grandes en movimiento. Funciona sin internet, se instala como app, sin registro.'
+  },
+  pt: {
+    anonT: 'Encontro anônimo', anonHint: 'Mostre um símbolo em vez de um nome', sym: 'Símbolo', word: 'Palavra-código (opcional)', bg: 'Fundo', flash: 'Piscar devagar', anonGo: 'Mostrar de forma anônima', lookFor: 'Procure esta placa no desembarque:',
+    saveBtn: 'Salvar', saved: 'Minhas placas', del: 'Excluir', savedOk: 'Salvo', homeIOS: 'Toque em Compartilhar e depois em Adicionar à Tela de Início. O ícone abrirá esta placa.', homeAndroid: 'Abra o menu do navegador ⋮ e toque em Adicionar à tela inicial. O ícone abrirá esta placa.', homeDesktop: 'Use o menu do navegador para instalar esta página ou criar um atalho. Ele abrirá esta placa.',
+    help: 'Ajuda', sub: 'placa de recepção no aeroporto', ph: 'Nome, ex.: IVAN PETROV', aria: 'Texto da placa', how: 'Como mostrar',
+    h: '← Para a esquerda', v: '↑ Para cima', s: '■ Parado', speed: 'Velocidade', size: 'Tamanho das letras', color: 'Cor',
+    up: 'Letras maiúsculas', rot: 'Sempre na horizontal, mesmo com o telefone em pé', ad: 'Endereço do site no rodapé da placa',
+    qrHint: 'Aponte aqui a câmera de um tablet ou de outro telefone para abrir esta placa.', go: 'Mostrar', share: 'Enviar link', inst: 'Instalar', copied: 'Link copiado: ',
+    ios1: 'Abra o site no Safari. Se ele estiver aberto dentro de outro app, toque no ícone da bússola.',
+    ios2: 'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.',
+    ios3: 'Abra o TABLö pelo ícone na Tela de Início.',
+    pinIOS: 'Para a placa não poder ser fechada: Ajustes → Acessibilidade → Acesso Guiado, ative. Na placa, clique três vezes no botão lateral e toque em Iniciar. Também: Ajustes → Tela e Brilho → Bloqueio Automático → Nunca.',
+    pinAndroid: 'Para a placa não poder ser fechada: Configurações → Segurança → Fixar app (ou Fixar tela), ative. Depois abra os apps recentes, toque no ícone do TABLö e escolha Fixar.',
+    gh: 'TABLö no GitHub: faça uma pergunta, sugira uma correção ou dê uma estrela',
+    lockNote: 'Durante a exibição, a tela ignora toques acidentais. Para sair, mantenha o dedo na tela por 2 segundos.',
+    offShort: 'Funciona sem internet',
+    off: 'Salvo neste aparelho: a placa abre mesmo sem internet.',
+    okAwake: 'A tela vai ficar ligada. Para sair, mantenha o dedo por 2 segundos',
+    noAwake: 'A tela pode desligar: desative o bloqueio automático nos ajustes. Para sair, mantenha o dedo por 2 segundos',
+    tapOnce: 'Toque na tela uma vez para mantê-la ligada',
+    done: 'Pronto: a tela vai ficar ligada. Para sair, mantenha o dedo por 2 segundos',
+    holdExit: 'Para sair, mantenha o dedo por 2 segundos',
+    visitors: 'Visitantes', colorN: 'Cor',
+    desc: 'Placa de recepção grátis para o aeroporto no seu celular ou tablet: digite um nome e mostre em letras grandes em movimento. Funciona sem internet, instala como app, sem cadastro.'
+  },
   de: {
     anonT: 'Anonymes Treffen', anonHint: 'Zeigt ein Symbol statt eines Namens', sym: 'Symbol', word: 'Codewort (optional)', bg: 'Hintergrund', flash: 'Langsam blinken', anonGo: 'Anonym anzeigen', lookFor: 'Achten Sie in der Ankunftshalle auf dieses Schild:',
     saveBtn: 'Speichern', saved: 'Meine Schilder', del: 'Löschen', savedOk: 'Gespeichert', homeIOS: 'Tippen Sie auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Das Symbol öffnet dieses Schild.', homeAndroid: 'Öffnen Sie das Browsermenü ⋮ und tippen Sie auf „Zum Startbildschirm hinzufügen“. Das Symbol öffnet dieses Schild.', homeDesktop: 'Installieren Sie die Seite über das Browsermenü oder legen Sie eine Verknüpfung an. Sie öffnet dieses Schild.',
@@ -318,6 +371,9 @@ const T = {
 };
 const q = new URLSearchParams(location.search);
 function pickLang() {
+  // A language page (es/, ru/ …) always shows its own language.
+  const page = document.documentElement.dataset.page;
+  if (T[page]) return page;
   const want = [q.get('lang'), ...(navigator.languages || [navigator.language])].filter(Boolean);
   for (const w of want) {
     const p = String(w).toLowerCase().split(/[-_]/)[0];
@@ -417,7 +473,7 @@ function siteAddr() {
   if (SITE) return SITE;
   let inFrame = true; try { inFrame = window.top !== window; } catch (e) {}
   if (inFrame || !/^https?:$/.test(location.protocol) || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return '';
-  return (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '');
+  return (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/(es|pt|de|zh|fil|ru)\/?$/, '').replace(/\/$/, '');
 }
 if (!siteAddr()) $('adRow').hidden = true;
 
@@ -600,7 +656,7 @@ try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
       // Show the mark only once the page itself is really in the offline cache.
-      .then(() => caches.match('./index.html', { ignoreSearch: true }))
+      .then(() => caches.match(new URL('index.html', location.href).href, { ignoreSearch: true }))
       .then(r => { if (r) { $('off').textContent = '✓ ' + L.offShort; $('off').title = L.off; $('off').hidden = false; } })
       .catch(() => {});
   }

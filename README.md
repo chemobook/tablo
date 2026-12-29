@@ -14,7 +14,7 @@ Live: https://chemobook.github.io/tablo/
 - One Save button: the sign goes to "My signs" and can get its own home screen icon.
 - Send link also shows a QR code of the sign, made on the device (works offline), so a tablet or another phone can open it with its camera.
 - Anonymous meeting: a big symbol and an optional code word on a bright background, steady or flashing slowly (one flash per second, off when the device asks for reduced motion). Link: `?m=a&e=0..11&w=WORD&b=0..5&f=0|1`.
-- Languages: English, German, Chinese (Simplified), Filipino, Russian. Picked from the browser language, English otherwise. `?lang=de` forces one.
+- Languages: English, Spanish, Portuguese, German, Chinese (Simplified), Filipino, Russian. The main page picks the browser language (English otherwise; `?lang=de` forces one). Each language also has its own page for search engines: `/es/`, `/pt/`, `/de/`, `/zh/`, `/fil/`, `/ru/`, with hreflang links and a sitemap.
 - No sign-up, no frameworks, no external fonts. One HTML file of about 15 KB gzipped.
 
 ## Share a ready sign
@@ -41,7 +41,7 @@ Live: https://chemobook.github.io/tablo/
 
 ## Building
 
-`index.html` is a minified build of the readable source `_src/index.html` (Jekyll on GitHub Pages does not publish folders that start with "_"). After editing the source:
+`index.html`, the language pages (`es/`, `pt/`, `de/`, `zh/`, `fil/`, `ru/`) and `sitemap.xml` are built from the readable source `_src/index.html` (Jekyll on GitHub Pages does not publish folders that start with "_"). After editing the source:
 
 ```
 npm i --no-save terser clean-css

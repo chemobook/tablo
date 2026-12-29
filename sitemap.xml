@@ -2,11 +2,85 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chemobook.github.io/tablo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/?lang=fil"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/fil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://chemobook.github.io/tablo/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chemobook.github.io/tablo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chemobook.github.io/tablo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chemobook.github.io/tablo/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chemobook.github.io/tablo/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chemobook.github.io/tablo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://chemobook.github.io/tablo/fil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chemobook.github.io/tablo/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chemobook.github.io/tablo/"/>
     <changefreq>monthly</changefreq>
   </url>
