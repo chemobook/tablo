@@ -547,10 +547,9 @@ function draw() {
   track.className = '';
 
   if (st.d === 'h') {
-    // Auto-fit: the whole name on screen if it can be read that way, never tiny, never taller than 70% of the screen.
+    // Tall letters sized by the visible height; long names scroll instead of shrinking.
     const line = lines(text).join('   ');
-    const fit = Wv * 0.9 * 100 / measure(line, 100);
-    const fs = Math.max(24, Math.round(Math.min(Math.max(fit, H * 0.2), H * 0.7) * k));
+    const fs = Math.max(24, Math.round(Math.min(H * 0.68, W * 0.6) * k));
     track.style.fontSize = fs + 'px';
     track.style.top = Math.round((H - fs * 1.05) / 2) + 'px';
     const one = esc(line) + '<span style="display:inline-block;width:1.4em"></span>';

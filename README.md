@@ -24,7 +24,7 @@ Live: https://chemobook.github.io/tablo/
 | `t` | Text |
 | `d` | `h` scroll left, `v` scroll up, `s` still |
 | `s` | Speed |
-| `k` | Letter size, percent of the auto-fit size (default 100) |
+| `k` | Letter size, percent of the default size (default 100) |
 | `c` | Color preset |
 | `u` | Capital letters |
 | `l` | Always landscape (default 1) |
