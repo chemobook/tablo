@@ -17,7 +17,7 @@ Live: https://chemobook.github.io/tablo/
 
 ## Share a ready sign
 
-`?t=NAME&d=h|v|s&s=1..10&k=50..150&c=0..4&u=0|1&l=0|1`
+`?t=NAME&d=h|v|s&s=1..10&k=50..150&c=0..4&u=0|1&l=0|1&a=0|1`
 
 | Parameter | Meaning |
 |---|---|
@@ -28,6 +28,7 @@ Live: https://chemobook.github.io/tablo/
 | `c` | Color preset |
 | `u` | Capital letters |
 | `l` | Always landscape (default 1) |
+| `a` | Site address at the bottom of the sign (default 1) |
 
 ## Files
 

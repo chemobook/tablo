@@ -301,6 +301,7 @@ for (const k of Object.keys(DEF)) if (q.has(k)) st[k] = k === 't' || k === 'd' ?
 if (!'hvs'.includes(st.d) || st.d.length !== 1) st.d = 'h';
 st.c = Math.min(COLORS.length - 1, Math.max(0, st.c | 0));
 st.k = Math.min(150, Math.max(50, +st.k || 100));
+st.s = Math.min(10, Math.max(1, +st.s || DEF.s));
 delete st.z;
 
 function save() {
@@ -339,7 +340,8 @@ if (!siteAddr()) $('adRow').hidden = true;
 function shareUrl() {
   const p = new URLSearchParams();
   p.set('t', st.t.trim());
-  for (const k of ['d', 's', 'k', 'c', 'u', 'l']) if (st[k] !== DEF[k]) p.set(k, st[k]);
+  if (T[q.get('lang')]) p.set('lang', q.get('lang'));
+  for (const k of ['d', 's', 'k', 'c', 'u', 'l', 'a']) if (st[k] !== DEF[k]) p.set(k, st[k]);
   return location.origin + location.pathname + '?' + p.toString();
 }
 $('share').addEventListener('click', async () => {
@@ -389,7 +391,7 @@ let syncT = 0;
 function syncUrl() {
   const name = String(st.t).trim();
   let link = document.querySelector('link[rel=manifest]');
-  try { history.replaceState(history.state, '', name ? shareUrl() : location.pathname); } catch (e) {}
+  try { history.replaceState(history.state, '', name ? shareUrl() : location.pathname + (T[q.get('lang')] ? '?lang=' + q.get('lang') : '')); } catch (e) {}
   if (name) { if (link) link.remove(); }
   else if (!link) { link = document.createElement('link'); link.rel = 'manifest'; link.href = 'manifest.webmanifest'; document.head.appendChild(link); }
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = name ? name.slice(0, 15) : 'TABLö';
@@ -671,6 +673,8 @@ addEventListener('keydown', e => {
 // The Android Back button or gesture does not close the sign.
 addEventListener('popstate', () => {
   if (showing) { try { history.pushState({ sign: 1 }, ''); } catch (e) {} say(L.holdExit); }
+  // Leaving the sign returns to an older history entry: bring its address up to date.
+  else syncUrl();
 });
 
 paint();
