@@ -390,7 +390,8 @@ function pickLang() {
   // A language page (es/, ru/ …) always shows its own language.
   const page = document.documentElement.dataset.page;
   if (T[page]) return page;
-  const want = [q.get('lang'), ...(navigator.languages || [navigator.language])].filter(Boolean);
+  // The phone's main language decides; if the site has no translation for it, English.
+  const want = [q.get('lang'), (navigator.languages || [])[0] || navigator.language].filter(Boolean);
   for (const w of want) {
     const p = String(w).toLowerCase().split(/[-_]/)[0];
     if (p === 'tl') return 'fil';
