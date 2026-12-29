@@ -1,5 +1,5 @@
 // Offline cache. Bump the version after any file change.
-const V = 'tablichka-v18';
+const V = 'tablichka-v19';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon.svg'];
 

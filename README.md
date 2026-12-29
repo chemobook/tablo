@@ -11,7 +11,7 @@ Live: https://chemobook.github.io/tablo/
 - Keeps the screen on (Screen Wake Lock, with a silent-video fallback for iPhone and iPad).
 - Ignores accidental taps while showing: hold a finger for 2 seconds to exit.
 - Installs as an app (PWA) and works offline after the first visit.
-- Saved signs list; each sign can get its own home screen icon.
+- One Save button: the sign goes to "My signs" and can get its own home screen icon.
 - Anonymous meeting: a big symbol and an optional code word on a bright background, steady or flashing slowly (one flash per second, off when the device asks for reduced motion). Link: `?m=a&e=0..11&w=WORD&b=0..5&f=0|1`.
 - Languages: English, German, Chinese (Simplified), Filipino, Russian. Picked from the browser language, English otherwise. `?lang=de` forces one.
 - No sign-up, no frameworks, no external fonts. One HTML file of about 15 KB gzipped.
@@ -38,9 +38,20 @@ Live: https://chemobook.github.io/tablo/
 - `manifest.webmanifest`, `favicon.svg` (icon master), `favicon.ico`, `icon-*.png`, `apple-touch-icon.png` — site and app icons.
 - `sitemap.xml` — for search engines.
 
+## Building
+
+`index.html` is a minified build of the readable source `_src/index.html` (Jekyll on GitHub Pages does not publish folders that start with "_"). After editing the source:
+
+```
+npm i --no-save terser clean-css
+node _src/build.js
+```
+
+Then bump the cache version in `sw.js`.
+
 ## Visitor counter
 
-The setup screen shows a visitor count from the free [Abacus](https://abacus.jasoncameron.dev) counting service (no account). Each device is counted once. The request runs after the page loads, never blocks the sign and fails silently offline. Abacus deletes counters that are unused for about six months.
+The help box ("?") shows a visitor count from the free [Abacus](https://abacus.jasoncameron.dev) counting service (no account). Each device is counted once. The request runs after the page loads, never blocks the sign and fails silently offline. Abacus deletes counters that are unused for about six months.
 
 ## Limits
 
