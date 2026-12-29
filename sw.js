@@ -1,5 +1,5 @@
 // Офлайн-кэш. При любом изменении файлов поменяйте номер версии.
-const V = 'tablichka-v2';
+const V = 'tablichka-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
