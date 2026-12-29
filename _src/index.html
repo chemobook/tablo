@@ -58,6 +58,7 @@ h1{font-size:22px;margin:4px 0 12px;font-weight:800;letter-spacing:.02em}
 h1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h1 b{background:#ffd400;color:#000;padding:0 8px;border-radius:6px}
 #cnt{color:#888;font-size:13px}
+#off{color:#3ddc84;font-size:13px;font-weight:700;margin:-6px 0 10px}
 #help{margin-left:auto;width:36px;height:36px;border-radius:50%;border:2px solid #555;background:#1a1a1a;font-weight:800;font-size:18px;cursor:pointer;flex:none}
 textarea{width:100%;min-height:96px;resize:vertical;font-size:26px;font-weight:800;line-height:1.15;padding:12px 14px;border-radius:12px;border:2px solid #555;background:#111}
 textarea:focus,button:focus-visible,input:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
@@ -114,6 +115,7 @@ details.row .lbl{margin-top:14px}
 <main id="setup">
   <h1><b>TABLö</b> <span data-i="sub">airport pickup sign</span><button type="button" id="help" data-aria="help" aria-label="Help" aria-expanded="false" hidden>?</button></h1>
   <div class="box" id="helpBox" hidden></div>
+  <p id="off" hidden></p>
   <textarea id="t" dir="auto" maxlength="200" rows="2" placeholder="Name, e.g. IVAN PETROV" data-ph="ph" aria-label="Sign text" data-aria="aria" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
 
   <div class="row"><span class="lbl" data-i="how">How to show</span>
@@ -164,7 +166,6 @@ details.row .lbl{margin-top:14px}
   </details>
   <div class="row" id="savedRow" hidden><span class="lbl" data-i="saved">My signs</span><div id="saved"></div></div>
   <p class="note" data-i="lockNote">While showing, the screen ignores accidental taps. To exit, hold your finger on the screen for 2 seconds.</p>
-  <p class="note" id="off"></p>
 </main>
 
 <div id="sign" role="img" aria-live="polite">
@@ -205,6 +206,7 @@ const T = {
     pinIOS: 'So the sign can’t be closed: Settings → Accessibility → Guided Access, turn it on. On the sign, triple-click the side button and tap Start. Also: Settings → Display & Brightness → Auto-Lock → Never.',
     pinAndroid: 'So the sign can’t be closed: Settings → Security → App pinning (or Screen pinning), turn it on. Then open recent apps, tap the TABLö icon and choose Pin.',
     lockNote: 'While showing, the screen ignores accidental taps. To exit, hold your finger on the screen for 2 seconds.',
+    offShort: 'Works without internet',
     off: 'Saved on this device: the sign opens even without internet.',
     okAwake: 'The screen will stay on. To exit, hold your finger for 2 seconds',
     noAwake: 'The screen may turn off: switch off auto-lock in settings. To exit, hold your finger for 2 seconds',
@@ -227,6 +229,7 @@ const T = {
     pinIOS: 'Damit das Schild nicht geschlossen werden kann: Einstellungen → Bedienungshilfen → Geführter Zugriff aktivieren. Auf dem Schild die Seitentaste dreimal drücken und „Starten“ tippen. Außerdem: Einstellungen → Anzeige & Helligkeit → Automatische Sperre → Nie.',
     pinAndroid: 'Damit das Schild nicht geschlossen werden kann: Einstellungen → Sicherheit → App-Fixierung (oder Bildschirmfixierung) aktivieren. Dann die letzten Apps öffnen, auf das TABLö-Symbol tippen und „Fixieren“ wählen.',
     lockNote: 'Während der Anzeige reagiert der Bildschirm nicht auf versehentliches Tippen. Zum Beenden den Finger 2 Sekunden auf dem Bildschirm halten.',
+    offShort: 'Funktioniert ohne Internet',
     off: 'Auf dem Gerät gespeichert: Das Schild öffnet sich auch ohne Internet.',
     okAwake: 'Der Bildschirm bleibt an. Zum Beenden den Finger 2 Sekunden halten',
     noAwake: 'Der Bildschirm kann ausgehen: automatische Sperre in den Einstellungen ausschalten. Zum Beenden den Finger 2 Sekunden halten',
@@ -249,6 +252,7 @@ const T = {
     pinIOS: '防止接机牌被关闭：设置 → 辅助功能 → 引导式访问，打开。在接机牌上连按三次侧边按钮，然后点按“开始”。另外：设置 → 显示与亮度 → 自动锁定 → 永不。',
     pinAndroid: '防止接机牌被关闭：设置 → 安全 → 应用固定（或“屏幕固定”），打开。然后打开最近使用的应用，点按 TABLö 图标并选择“固定”。',
     lockNote: '显示时屏幕不会响应误触。要退出，请用手指按住屏幕 2 秒。',
+    offShort: '无网络也能用',
     off: '已保存到本设备：没有网络也能打开接机牌。',
     okAwake: '屏幕将保持常亮。要退出，请按住 2 秒',
     noAwake: '屏幕可能会熄灭：请在设置中关闭自动锁定。要退出，请按住 2 秒',
@@ -271,6 +275,7 @@ const T = {
     pinIOS: 'Para hindi maisara ang karatula: Settings → Accessibility → Guided Access, i-on ito. Sa karatula, pindutin nang tatlong beses ang side button at i-tap ang Start. Gayundin: Settings → Display & Brightness → Auto-Lock → Never.',
     pinAndroid: 'Para hindi maisara ang karatula: Settings → Security → App pinning (o Screen pinning), i-on ito. Pagkatapos buksan ang recent apps, i-tap ang icon ng TABLö at piliin ang Pin.',
     lockNote: 'Habang ipinapakita, hindi pinapansin ng screen ang mga aksidenteng pindot. Para lumabas, idiin ang daliri sa screen nang 2 segundo.',
+    offShort: 'Gumagana kahit walang internet',
     off: 'Naka-save sa device na ito: bubukas ang karatula kahit walang internet.',
     okAwake: 'Hindi mamamatay ang screen. Para lumabas, idiin ang daliri nang 2 segundo',
     noAwake: 'Maaaring mamatay ang screen: i-off ang auto-lock sa settings. Para lumabas, idiin ang daliri nang 2 segundo',
@@ -293,6 +298,7 @@ const T = {
     pinIOS: 'Чтобы табличку нельзя было закрыть: Настройки → Универсальный доступ → Гид-доступ, включите. На табличке трижды нажмите боковую кнопку и нажмите «Начать». Ещё: Настройки → Экран и яркость → Автоблокировка → Никогда.',
     pinAndroid: 'Чтобы табличку нельзя было закрыть: Настройки → Безопасность → Закрепление приложения (или «Закрепление экрана»), включите. Затем откройте список недавних приложений, нажмите на значок TABLö и выберите «Закрепить».',
     lockNote: 'Во время показа экран не реагирует на случайные касания. Чтобы выйти, подержите палец на экране 2 секунды.',
+    offShort: 'Работает без интернета',
     off: 'Сохранено на устройстве: табличка откроется и без интернета.',
     okAwake: 'Экран не погаснет. Выход: подержите палец 2 секунды',
     noAwake: 'Экран может погаснуть: выключите автоблокировку в настройках. Выход: подержите палец 2 секунды',
@@ -586,7 +592,9 @@ const inApp = iOS && (!/Safari\//.test(navigator.userAgent) || /GSA|FBAN|FBAV|In
 try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
-      .then(() => { $('off').textContent = L.off; })
+      // Show the mark only once the page itself is really in the offline cache.
+      .then(() => caches.match('./index.html', { ignoreSearch: true }))
+      .then(r => { if (r) { $('off').textContent = '✓ ' + L.offShort; $('off').title = L.off; $('off').hidden = false; } })
       .catch(() => {});
   }
 } catch (e) {}
