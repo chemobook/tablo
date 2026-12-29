@@ -115,6 +115,21 @@ details.row .lbl{margin-top:14px}
 #ring{position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:conic-gradient(#ffd400 var(--p,0%),rgba(255,255,255,.15) 0);opacity:0;pointer-events:none;z-index:2;-webkit-mask:radial-gradient(circle,transparent 46px,#000 47px);mask:radial-gradient(circle,transparent 46px,#000 47px)}
 #ring.on{opacity:1}
 @media(min-width:700px){#setup{padding-top:32px}textarea{font-size:32px}}
+/* Tablets: the same single column, roomier and with bigger targets. */
+@media(min-width:700px){
+  body{font-size:18px}#setup{max-width:760px}h1{font-size:26px}
+  .seg button,.sw button,.btn,details.row>summary{min-height:56px}.sw button{width:64px}
+  #go{min-height:72px;font-size:28px}
+}
+/* Wide screens (tablet in landscape, laptop): settings on the left; actions and saved signs on the right. */
+@media(min-width:1000px){
+  #setup{max-width:1180px;padding:40px 40px 32px}h1{font-size:30px;margin-bottom:18px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .colR{position:sticky;top:24px;display:flex;flex-direction:column}
+  textarea{font-size:40px;min-height:150px}
+  #go{margin-top:0}
+  #savedRow{order:1}#anon{order:2}.colR>.note:last-child{order:3}
+}
 </style>
 </head>
 <body>
@@ -122,6 +137,7 @@ details.row .lbl{margin-top:14px}
   <h1><b>TABLö</b> <span data-i="sub">airport pickup sign</span><button type="button" id="help" data-aria="help" aria-label="Help" aria-expanded="false" hidden>?</button></h1>
   <div class="box" id="helpBox" hidden></div>
   <p id="off" hidden></p>
+  <div class="cols"><div class="colL">
   <textarea id="t" dir="auto" maxlength="200" rows="2" placeholder="Name, e.g. IVAN PETROV" data-ph="ph" aria-label="Sign text" data-aria="aria" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
 
   <div class="row"><span class="lbl" data-i="how">How to show</span>
@@ -146,7 +162,7 @@ details.row .lbl{margin-top:14px}
     <label class="chk"><input type="checkbox" id="rot"> <span data-i="rot">Always landscape, even when the phone is upright</span></label>
     <label class="chk" id="adRow"><input type="checkbox" id="adOn"> <span data-i="ad">Site address at the bottom of the sign</span></label>
   </div>
-
+  </div><div class="colR">
   <button type="button" class="btn" id="go" data-i="go">Show</button>
 
   <div class="acts">
@@ -172,6 +188,7 @@ details.row .lbl{margin-top:14px}
   </details>
   <div class="row" id="savedRow" hidden><span class="lbl" data-i="saved">My signs</span><div id="saved"></div></div>
   <p class="note" data-i="lockNote">While showing, the screen ignores accidental taps. To exit, hold your finger on the screen for 2 seconds.</p>
+  </div></div>
 </main>
 
 <div id="sign" role="img" aria-live="polite">
