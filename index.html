@@ -92,6 +92,7 @@ input[type=range]{width:100%;height:44px;accent-color:#ffd400}
   </div>
   <div id="link"></div>
   <p class="note" id="ios" hidden>Чтобы установить на iPhone или iPad: кнопка «Поделиться» в Safari, затем «На экран Домой».</p>
+  <p class="note" id="pin" hidden></p>
   <p class="note">Во время показа экран не реагирует на случайные касания. Чтобы выйти, подержите палец на экране 2 секунды.</p>
   <p class="note" id="off"></p>
 </main>
@@ -190,33 +191,58 @@ try {
 } catch (e) {}
 
 // ---------- экран не гаснет ----------
-let lock = null, vid = null;
-async function keepAwake() {
-  let ok = false;
-  if ('wakeLock' in navigator) {
-    try { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); ok = true; } catch (e) {}
+// Два способа сразу: системный запрет (Wake Lock) и, где его нет или он ненадёжен
+// (iPhone и iPad), крошечное беззвучное видео по кругу. Запрет просим снова,
+// как только система его сняла: при возврате на страницу, касании, раз в 10 секунд.
+let lock = null, vid = null, wantAwake = false, awakeTimer = 0;
+function nativeLock() {
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return Promise.resolve(false);
+  if (lock && !lock.released) return Promise.resolve(true);
+  return navigator.wakeLock.request('screen').then(l => {
+    lock = l;
+    l.addEventListener('release', () => { if (wantAwake) setTimeout(awake, 500); });
+    return true;
+  }).catch(() => false);
+}
+function videoLock() {
+  if (!vid) {
+    vid = document.createElement('video');
+    vid.muted = true; vid.loop = true; vid.playsInline = true;
+    vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.setAttribute('aria-hidden', 'true');
+    vid.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+    vid.src = NOSLEEP;
+    sign.appendChild(vid);
   }
-  // Запасной вариант для старых iPhone и приложения на экране «Домой» до iOS 18.4:
-  // крошечное беззвучное видео по кругу не даёт экрану уснуть.
-  if (!ok || (iOS && standalone)) {
-    if (!vid) {
-      vid = document.createElement('video');
-      vid.muted = true; vid.loop = true; vid.playsInline = true;
-      vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
-      vid.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
-      vid.src = NOSLEEP;
-      sign.appendChild(vid);
-    }
-    try { await vid.play(); ok = true; } catch (e) {}
-  }
-  return ok;
+  if (!vid.paused) return Promise.resolve(true);
+  try { const p = vid.play(); return p ? p.then(() => true, () => false) : Promise.resolve(true); } catch (e) { return Promise.resolve(false); }
+}
+// Вызывать прямо из касания или нажатия, до любых await: так браузеры разрешают больше.
+function awake() {
+  wantAwake = true;
+  const useVid = iOS || !('wakeLock' in navigator);
+  const a = nativeLock(), b = useVid ? videoLock() : Promise.resolve(false);
+  clearInterval(awakeTimer);
+  awakeTimer = setInterval(() => { if (wantAwake && document.visibilityState === 'visible') { nativeLock(); if (useVid) videoLock(); } }, 10000);
+  return Promise.all([a, b]).then(([n, v]) => (n || v) ? true : videoLock());
 }
 function letSleep() {
+  wantAwake = false; clearInterval(awakeTimer);
   try { lock && lock.release(); } catch (e) {}
   lock = null;
   if (vid) vid.pause();
 }
-document.addEventListener('visibilitychange', () => { if (showing && document.visibilityState === 'visible') keepAwake(); });
+for (const [t, ev] of [[document, 'visibilitychange'], [window, 'focus'], [window, 'pageshow'], [document, 'fullscreenchange'], [document, 'webkitfullscreenchange']])
+  t.addEventListener(ev, () => { if (showing && document.visibilityState === 'visible') awake(); });
+
+// Как закрепить экран полностью: подсказка под устройство.
+const android = /Android/i.test(navigator.userAgent);
+const PIN = iOS
+  ? 'Чтобы табличку нельзя было закрыть: Настройки → Универсальный доступ → Гид-доступ, включите. На табличке трижды нажмите боковую кнопку и нажмите «Начать». Ещё: Настройки → Экран и яркость → Автоблокировка → Никогда.'
+  : android
+    ? 'Чтобы табличку нельзя было закрыть: Настройки → Безопасность → Закрепление приложения (или «Закрепление экрана»), включите. Затем откройте список недавних приложений, нажмите на значок TABLö и выберите «Закрепить».'
+    : '';
+
+if (PIN) { $('pin').textContent = PIN; $('pin').hidden = false; }
 
 // ---------- рисуем табличку ----------
 let showing = false, anim = null;
@@ -315,6 +341,7 @@ function say(msg, ms = 2600) {
 
 async function show(fromClick) {
   if (!st.t.trim()) { $('t').focus(); return; }
+  const aw = awake();
   save();
   document.activeElement && document.activeElement.blur();
   setup.style.display = 'none'; sign.style.display = 'block';
@@ -325,8 +352,17 @@ async function show(fromClick) {
     if (rf) try { await rf.call(el, { navigationUI: 'hide' }); } catch (e) {}
   }
   draw();
-  const awake = await keepAwake();
-  say(awake ? 'Экран не погаснет. Выход: подержите палец 2 секунды' : 'Выход: подержите палец 2 секунды. Отключите автоблокировку экрана в настройках', 3500);
+  const ok = await aw;
+  if (!fromClick) { say('Коснитесь экрана один раз, чтобы он не погас', 600000); return; }
+  say(ok ? 'Экран не погаснет. Выход: подержите палец 2 секунды' : 'Экран может погаснуть: выключите автоблокировку в настройках. Выход: подержите палец 2 секунды', 4000);
+  tipOnce();
+}
+// Один раз показываем, как закрепить экран полностью.
+function tipOnce() {
+  let seen = '1'; try { seen = localStorage.getItem('tablo-tip'); } catch (e) {}
+  if (!PIN || seen) return;
+  setTimeout(() => { if (showing) say(PIN, 9000); }, 4200);
+  try { localStorage.setItem('tablo-tip', '1'); } catch (e) {}
 }
 
 function hide() {
@@ -355,7 +391,7 @@ function holdEnd() {
   const short = performance.now() - holdStart < 600;
   clearTimeout(holdT); cancelAnimationFrame(raf);
   holdStart = 0; ring.classList.remove('on');
-  if (short) { keepAwake(); say('Чтобы выйти, подержите палец 2 секунды'); }
+  if (short) { const first = hint.textContent.startsWith('Коснитесь'); awake(); say(first ? 'Готово: экран не погаснет. Выход: подержите палец 2 секунды' : 'Чтобы выйти, подержите палец 2 секунды', 3000); if (first) tipOnce(); }
 }
 sign.addEventListener('pointerdown', e => {
   e.preventDefault();
