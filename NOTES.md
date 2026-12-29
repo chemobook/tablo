@@ -13,3 +13,4 @@ State on 29 Dec 2026.
 - Service worker: cache first, refreshed in the background, fetches bypass the HTTP cache. A new version reaches a device on its second visit.
 - `robots.txt` only works at the domain root; the root repo chemobook.github.io already allows everything. TABLö has its own `sitemap.xml`, a canonical link, and `noindex` on sign pages (`?t=…`) so people's names stay out of search. Submit `tablo/sitemap.xml` in Google Search Console.
 - Promotion ideas discussed, not done: address on the sign, drivers and transfers, share link, a search-friendly page, posts on Habr, Pikabu, Reddit, Product Hunt.
+- Google Search Console: URL-prefix property https://chemobook.github.io/tablo/ is verified with the google-site-verification meta tag in index.html. Keep the tag.
