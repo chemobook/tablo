@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TABLö — airport pickup sign</title>
 <meta name="description" content="Free airport pickup sign for your phone or tablet: type a name and show it as big scrolling text. Works offline, installs as an app, no sign-up.">
-<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,8 +32,15 @@
 <meta name="twitter:description" content="Type a name and your phone or tablet shows it as a big scrolling sign. Free, offline, no sign-up.">
 <meta name="twitter:image" content="https://chemobook.github.io/tablo/icon-512.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TABLö","url":"https://chemobook.github.io/tablo/","description":"Free airport pickup sign for your phone or tablet: type a name and show it as big scrolling text. Works offline, installs as an app, no sign-up.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["en","de","zh-Hans","fil","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script>/* No manifest on a page that holds a sign: iPhone then uses the page address for a home screen icon. */
-if (!/[?&]t=[^&]/.test(location.search)) { const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m); }</script>
+<script>{
+  const q = location.search, sign = /[?&]t=[^&]/.test(q), add = (tag, a) => document.head.appendChild(Object.assign(document.createElement(tag), a));
+  // No manifest on a page that holds a sign: iPhone then uses the page address for a home screen icon.
+  if (!sign) add('link', { rel: 'manifest', href: 'manifest.webmanifest' });
+  // Names on shared signs stay out of search results.
+  if (sign) add('meta', { name: 'robots', content: 'noindex' });
+  const lg = (q.match(/[?&]lang=(en|de|zh|fil|ru)(?:&|$)/) || [])[1];
+  add('link', { rel: 'canonical', href: 'https://chemobook.github.io/tablo/' + (lg && !sign ? '?lang=' + lg : '') });
+}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Crect x='18' y='27' width='64' height='46' rx='6' fill='%23ffd400'/%3E%3Crect x='24' y='40' width='52' height='7.5' rx='3.7'/%3E%3Crect x='32' y='53' width='36' height='7.5' rx='3.7'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
