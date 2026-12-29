@@ -1,10 +1,10 @@
 // Офлайн-кэш. При любом изменении файлов поменяйте номер версии.
-const V = 'tablichka-v3';
+const V = 'tablichka-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', e => {
   const key = nav ? './index.html' : req;
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(key, { ignoreSearch: true });
-    const net = fetch(req).then(r => {
+    // cache: 'no-cache' — не брать старую копию из HTTP-кэша браузера.
+    const net = fetch(req.url, { cache: 'no-cache' }).then(r => {
       if (r.ok && r.type === 'basic') c.put(key, r.clone());
       return r;
     }).catch(() => hit);
