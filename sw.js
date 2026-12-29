@@ -1,5 +1,5 @@
 // Offline cache. Bump the version after any file change.
-const V = 'tablichka-v26';
+const V = 'tablichka-v27';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon.svg'];
 // Language pages (es/, pt/, de/, zh/, fil/, ru/) are cached when used, not all up front, to keep the download small.

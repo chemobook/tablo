@@ -588,17 +588,19 @@ function qrSvg(text) {
   return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}"/></svg>`;
 }
 
-function shareUrl() {
+// toRoot: links sent to other people open the main page, so each person sees their own phone's language.
+function shareUrl(toRoot) {
   const p = new URLSearchParams();
   const keys = isAnon() ? ['m', 'e', 'w', 'b', 'f', 'k', 'u', 'l', 'a'] : ['d', 's', 'k', 'c', 'u', 'l', 'a'];
   if (!isAnon()) p.set('t', st.t.trim());
-  if (T[q.get('lang')]) p.set('lang', q.get('lang'));
+  if (!toRoot && T[q.get('lang')]) p.set('lang', q.get('lang'));
   for (const k of keys) if (st[k] !== DEF[k]) p.set(k, isAnon() && k === 'w' ? st.w.trim() : st[k]);
-  return location.origin + location.pathname + '?' + p.toString();
+  const path = toRoot ? location.pathname.replace(/(?:es|pt|de|zh|fil|ru)\/(?:index\.html)?$|index\.html$/, '') : location.pathname;
+  return location.origin + path + '?' + p.toString();
 }
 async function shareSign() {
   if (!hasContent()) { (isAnon() ? $('w') : $('t')).focus(); return; }
-  const url = shareUrl();
+  const url = shareUrl(true);
   // An anonymous link says "look for this sign" with the symbol and code word.
   const text = isAnon() ? L.lookFor + ' ' + label(st) : '';
   $('link').textContent = url;
