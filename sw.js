@@ -1,5 +1,5 @@
 // Офлайн-кэш. При любом изменении файлов поменяйте номер версии.
-const V = 'tablichka-v1';
+const V = 'tablichka-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
@@ -17,7 +17,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  const key = req.mode === 'navigate' ? './index.html' : req;
+  const nav = req.mode === 'navigate' && /\/(index\.html)?$/.test(new URL(req.url).pathname);
+  const key = nav ? './index.html' : req;
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(key, { ignoreSearch: true });
     const net = fetch(req).then(r => {
