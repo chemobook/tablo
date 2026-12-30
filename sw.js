@@ -1,5 +1,5 @@
-// Offline cache. Bump the version after any file change.
-const V = 'tablichka-v28';
+// Offline cache. The version is set by _src/build.js from the built files (npm run build).
+const V = 'tablichka-66c012364e';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon.svg'];
 // Language pages (es/, pt/, de/, zh/, fil/, ru/) are cached when used, not all up front, to keep the download small.

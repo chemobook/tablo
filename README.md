@@ -35,7 +35,7 @@ Live: https://chemobook.github.io/tablo/
 ## Files
 
 - `index.html` — the whole app: markup, styles, script, translations.
-- `sw.js` — offline cache. Bump `V` after any change, or devices keep the old copy.
+- `sw.js` — offline cache. Its version `V` is set by `npm run build`.
 - `manifest.webmanifest`, `favicon.svg` (icon master), `favicon.ico`, `icon-*.png`, `apple-touch-icon.png` — site and app icons.
 - `sitemap.xml` — for search engines.
 
@@ -44,11 +44,11 @@ Live: https://chemobook.github.io/tablo/
 `index.html`, the language pages (`es/`, `pt/`, `de/`, `zh/`, `fil/`, `ru/`) and `sitemap.xml` are built from the readable source `_src/index.html` (Jekyll on GitHub Pages does not publish folders that start with "_"). After editing the source:
 
 ```
-npm i --no-save terser clean-css
-node _src/build.js
+npm ci
+npm run build
 ```
 
-Then bump the cache version in `sw.js`.
+The build also sets the offline cache version in `sw.js` from the built files, so every change reaches phones without a manual version bump.
 
 ## Visitor counter
 

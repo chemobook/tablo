@@ -1,7 +1,8 @@
 // Builds the published pages from the readable source _src/index.html:
 // index.html (English, picks the browser's language) and one page per language (es/, pt/, de/, zh/, fil/, ru/)
 // with that language's text already in the HTML, so search engines see it.
-// Run from the repo root:  npm i --no-save terser clean-css && node _src/build.js
+// Run from the repo root:  npm ci && npm run build
+// It also stamps the offline cache version in sw.js from the built files, so a new build always reaches phones.
 // Jekyll on GitHub Pages skips folders that start with "_", so _src/ is not published.
 const fs = require('fs');
 const vm = require('vm');
@@ -75,4 +76,17 @@ async function build(html) {
     .map(p => `  <url>\n    <loc>${SITE}${p}</loc>\n${alts}\n    <changefreq>monthly</changefreq>\n  </url>`).join('\n');
   fs.writeFileSync(ROOT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   console.log('sitemap.xml', Object.keys(LANGS).length + 1, 'pages');
+
+  // Cache version = hash of everything the service worker serves (pages, icons, manifest and sw.js itself).
+  const swPath = ROOT + '/sw.js';
+  const sw = fs.readFileSync(swPath, 'utf8');
+  const VERSION = /const V = 'tablichka-[^']*';/;
+  if (!VERSION.test(sw)) throw new Error('cache version line not found in sw.js');
+  const h = require('crypto').createHash('sha256');
+  h.update(sw.replace(VERSION, ''));
+  const files = [...Object.keys(pages), ...[...sw.matchAll(/'\.\/([^']+\.[a-z]+)'/g)].map(m => m[1])];
+  for (const f of [...new Set(files)].sort()) h.update(f + '\0').update(fs.readFileSync(ROOT + '/' + f));
+  const v = 'tablichka-' + h.digest('hex').slice(0, 10);
+  fs.writeFileSync(swPath, sw.replace(VERSION, `const V = '${v}';`));
+  console.log('sw.js cache version', v);
 })();

@@ -425,8 +425,27 @@ const SVG_HEAD = ' viewBox="0 0 100 100" stroke="#111" stroke-width="3" stroke-l
 const svgBody = s => s.replace(/@(<[^@]*?)\/>@/g, (_, e) => Array.from({ length: 12 }, (x, k) => `${e} transform="rotate(${k * 30} 50 50)"/>`).join(''));
 const svg = (i, px) => `<svg width="${px}" height="${px}" aria-hidden="true"${SVG_HEAD}>${svgBody(SVGS[i])}</svg>`;
 const ANON_BG = ['', '#ffd400', '#00d0ff', '#ff4fa3', '#ff7a00', '#2ee66b'];
+// Settings from storage or a link are checked here, so broken or hand-made values can't break the page.
+const MAXLEN = { t: 200, w: 24 };
+function clean(o) {
+  const r = { ...DEF };
+  if (!o || typeof o !== 'object') return r;
+  for (const k of Object.keys(DEF)) {
+    const v = o[k];
+    if (v === undefined || v === null) continue;
+    if (typeof DEF[k] === 'string') { if (typeof v === 'string' || typeof v === 'number') r[k] = String(v).slice(0, MAXLEN[k] || 8); }
+    else if (Number.isFinite(+v)) r[k] = +v;
+  }
+  const int = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(v)));
+  if (!/^[hvsr]$/.test(r.d)) r.d = 'h';
+  if (r.m !== 'a') r.m = '';
+  r.s = int(r.s, 1, 10); r.k = int(r.k, 50, 150); r.c = int(r.c, 0, COLORS.length - 1);
+  r.e = int(r.e, -1, SVGS.length - 1); r.b = int(r.b, 0, ANON_BG.length - 1);
+  for (const k of ['u', 'l', 'a', 'f']) r[k] = r[k] ? 1 : 0;
+  return r;
+}
 let st = { ...DEF };
-try { Object.assign(st, JSON.parse(localStorage.getItem('tablichka') || '{}')); } catch (e) {}
+try { st = clean(JSON.parse(localStorage.getItem('tablichka') || '{}')); } catch (e) {}
 
 // Settings from a link: ?t=IVAN&d=h&s=4&k=100&c=0&u=1&l=1
 const hasSign = (q.has('t') && q.get('t').trim() !== '') || q.get('m') === 'a';
@@ -434,10 +453,7 @@ const hasSign = (q.has('t') && q.get('t').trim() !== '') || q.get('m') === 'a';
 const homeStep = q.get('home') === '1';
 const fromLink = hasSign && !homeStep;
 for (const k of Object.keys(DEF)) if (q.has(k)) st[k] = typeof DEF[k] === 'string' ? q.get(k) : (isNaN(+q.get(k)) ? DEF[k] : +q.get(k));
-if (!'hvsr'.includes(st.d) || st.d.length !== 1) st.d = 'h';
-st.c = Math.min(COLORS.length - 1, Math.max(0, st.c | 0));
-st.k = Math.min(150, Math.max(50, +st.k || 100));
-if (st.m !== 'a') st.m = '';
+st = clean(st);
 if (!SYMS[st.e]) st.e = -1;
 if (!(st.b >= 0 && st.b < ANON_BG.length)) st.b = 0;
 st.w = String(st.w || '').slice(0, 24);
@@ -463,7 +479,9 @@ function paint() {
   $('w').value = st.w; $('fl').checked = !!st.f;
   if (isAnon()) $('anon').open = true;
   $('t').value = st.t;
-  $('sp').value = st.s; $('sz').value = st.k;
+  // Still text already fills the screen, so there the size goes up to 100% only.
+  $('sz').max = st.d === 's' ? 100 : 150;
+  $('sp').value = st.s; $('sz').value = st.d === 's' ? Math.min(st.k, 100) : st.k;
   $('up').checked = !!st.u; $('rot').checked = !!st.l; $('adOn').checked = !!st.a;
   const rtlOn = !!RTL[rtlLang] || st.d === 'r';
   $('rtlBtn').hidden = !rtlOn;
@@ -618,7 +636,11 @@ $('anonShare').addEventListener('click', () => { st.m = 'a'; shareSign(); });
 // ---------- saved signs ----------
 // Kept on this device, so one TABLö icon opens a list: tap a name and it runs, also offline.
 let saved = [];
-try { saved = JSON.parse(localStorage.getItem('tablo-saved') || '[]'); } catch (e) {}
+try {
+  const raw = JSON.parse(localStorage.getItem('tablo-saved') || '[]');
+  if (Array.isArray(raw)) saved = raw.filter(o => o && typeof o === 'object').map(clean)
+    .filter(o => o.m === 'a' ? (o.e >= 0 || o.w.trim() !== '') : o.t.trim() !== '');
+} catch (e) {}
 function snap() { const o = {}; for (const k of Object.keys(DEF)) o[k] = st[k]; o.t = String(o.t).trim(); o.w = String(o.w).trim(); return o; }
 function storeSaved() { try { localStorage.setItem('tablo-saved', JSON.stringify(saved)); } catch (e) {} }
 function addSaved() {

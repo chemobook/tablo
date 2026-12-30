@@ -1,0 +1,12 @@
+{
+  "name": "tablo",
+  "private": true,
+  "description": "TABLö: free airport pickup sign. Builds the published pages from _src/index.html.",
+  "scripts": {
+    "build": "node _src/build.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "terser": "^5.36.0"
+  }
+}
